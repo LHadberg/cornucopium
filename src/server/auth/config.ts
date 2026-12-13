@@ -33,7 +33,10 @@ declare module "next-auth" {
 export const authConfig = {
   debug: false,
   providers: [
-    DiscordProvider,
+    DiscordProvider({
+      // Discord includes this issuer in OAuth authorization responses (RFC 9207).
+      issuer: "https://discord.com",
+    }),
     /**
      * ...add more providers here.
      *
